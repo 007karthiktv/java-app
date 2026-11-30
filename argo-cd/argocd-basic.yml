@@ -1,7 +1,22 @@
 apiVersion: argoproj.io/v1alpha1
-kind: ArgoCD
+kind: Application
 metadata:
-  name: example-argocd
-  labels:
-    example: basic
-spec: {}
+  name: java-app
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/007karthiktv/java-app.git
+    targetRevision: main
+    path: manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
