@@ -72,12 +72,12 @@ pipeline {
     stage('Push to Docker Hub') {
       environment {
         DOCKER_IMAGE = "${DOCKER_HUB_REPO}:${BUILD_NUMBER}"
-        REGISTRY_CREDENTIALS = credentials('docker-cred')
+        REGISTRY_CREDENTIALS = credentials('dockerhub')
       }
       steps {
         script {
           def dockerImage = docker.image("${DOCKER_IMAGE}")
-          docker.withRegistry('https://index.docker.io/v1/', 'docker-cred') {
+          docker.withRegistry('https://index.docker.io/v1/', 'dockerhub') {
             dockerImage.push()
             dockerImage.push('latest')
           }
@@ -87,7 +87,7 @@ pipeline {
 
     stage('Update Deployment Manifest') {
       steps {
-        withCredentials([string(credentialsId: 'github', variable: 'GITHUB_TOKEN')]) {
+        withCredentials([string(credentialsId: 'github-pat', variable: 'GITHUB_TOKEN')]) {
           sh '''
             rm -rf ${GITHUB_REPO}
             git clone https://${GITHUB_TOKEN}@github.com/${GITHUB_USER}/${GITHUB_REPO}.git

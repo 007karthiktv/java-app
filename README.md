@@ -243,9 +243,9 @@ Store these in **Manage Jenkins** → **Credentials** → **System** → **Globa
 
 | Credential ID | Kind | Secret / Username | Description |
 | :--- | :--- | :--- | :--- |
-| `docker-cred` | Username with password | `karthiktv005` + Password/Token | Docker Hub Registry authentication |
+| `dockerhub` | Username with password | `karthiktv005` + Password/Token | Docker Hub Registry authentication |
 | `sonarqube` | Secret text | SonarQube Global User Token | Authenticates `mvn sonar:sonar` |
-| `github` | Secret text | GitHub Personal Access Token (PAT) | Allows committing to `007karthiktv/java-app` |
+| `github-pat` | Secret text | GitHub Personal Access Token (PAT) | Allows committing to `007karthiktv/java-app` |
 
 ---
 
@@ -275,7 +275,7 @@ environment {
 4. **Static Code Analysis:** Analyzes code quality using `mvn sonar:sonar` authenticated with `SONAR_AUTH_TOKEN`.
 5. **Quality Gate:** Uses `waitForQualityGate abortPipeline: true` with a 2-minute safety timeout to halt broken builds.
 6. **Build Docker Image:** Builds `karthiktv005/java_app:${BUILD_NUMBER}` from the updated `Dockerfile`.
-7. **Push to Docker Hub:** Authenticates via `docker-cred` and pushes both `${BUILD_NUMBER}` and `latest`.
+7. **Push to Docker Hub:** Authenticates via `dockerhub` and pushes both `${BUILD_NUMBER}` and `latest`.
 8. **Update Deployment Manifest:** Clones the deployment repository, executes a regex `sed` replacement updating `image: karthiktv005/java_app:${BUILD_NUMBER}` in `manifests/deployment.yaml`, and commits with `[skip ci]`.
 9. **Push to GitHub:** Pushes the updated manifest to `HEAD:main` to trigger Argo CD.
 
