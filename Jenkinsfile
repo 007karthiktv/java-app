@@ -70,15 +70,16 @@ pipeline {
     stage('Push to Docker Hub') {
       environment {
         DOCKER_IMAGE = "${DOCKER_HUB_REPO}:${BUILD_NUMBER}"
-        REGISTRY_CREDENTIALS = credentials('dockerhub')
       }
       steps {
-        script {
-          def dockerImage = docker.image("${DOCKER_IMAGE}")
-          docker.withRegistry('https://index.docker.io/v1/', 'dockerhub') {
-            dockerImage.push()
-            dockerImage.push('latest')
-          }
+        withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+          sh '''
+            echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+            docker push ${DOCKER_IMAGE}
+            docker tag ${DOCKER_IMAGE} ${DOCKER_HUB_REPO}:latest
+            docker push ${DOCKER_HUB_REPO}:latest
+            docker logout
+          '''
         }
       }
     }
