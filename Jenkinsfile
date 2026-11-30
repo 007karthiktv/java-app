@@ -63,7 +63,14 @@ pipeline {
         DOCKER_IMAGE = "${DOCKER_HUB_REPO}:${BUILD_NUMBER}"
       }
       steps {
-        sh 'docker build -t ${DOCKER_IMAGE} .'
+        sh '''
+          if [ "$(docker --version | grep -c '27\\|28')" -eq 0 ]; then
+            echo "Upgrading Docker CLI to match host daemon..."
+            curl -fsSL https://download.docker.com/linux/static/stable/x86_64/docker-27.1.1.tgz | tar -xz -C /usr/local/bin --strip-components=1 docker/docker
+            chmod +x /usr/local/bin/docker
+          fi
+          docker build -t ${DOCKER_IMAGE} .
+        '''
       }
     }
 
