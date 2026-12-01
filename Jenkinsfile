@@ -7,6 +7,11 @@ pipeline {
     }
   }
 
+  triggers {
+    // Poll GitHub every 2 minutes for new commits (works behind VirtualBox NAT/LAN)
+    pollSCM('H/2 * * * *')
+  }
+
   environment {
     // Docker Hub Configuration
     DOCKER_HUB_USER = 'karthiktv005'
