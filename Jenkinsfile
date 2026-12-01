@@ -100,7 +100,7 @@ pipeline {
             cd ${GITHUB_REPO}
             git config user.email "manvi.karthik005@gmail.com"
             git config user.name "${GITHUB_USER}"
-            sed -i -E "s|(image: *karthiktv005/java_app:).*|\1${BUILD_NUMBER}|" manifests/deployment.yaml
+            sed -i "s|image: *${DOCKER_HUB_REPO}:.*|image: ${DOCKER_HUB_REPO}:${BUILD_NUMBER}|" manifests/deployment.yaml
             git add manifests/deployment.yaml
             git commit -m "Update deployment image to karthiktv005/java_app:${BUILD_NUMBER} [skip ci]" || echo "No changes to commit"
             git push https://${GITHUB_TOKEN}@github.com/${GITHUB_USER}/${GITHUB_REPO}.git HEAD:main

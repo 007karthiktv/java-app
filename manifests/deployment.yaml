@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: java-app
-          9
+          image: karthiktv005/java_app:9
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
